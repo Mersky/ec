@@ -1,0 +1,176 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 346 77% 49%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 346 77% 49%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 20 14.3% 4.1%;
+    --foreground: 0 0% 95%;
+    --card: 24 9.8% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 346 77% 49%;
+    --primary-foreground: 355.7 100% 97.3%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 85.7% 97.3%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 346 77% 49%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Swiper custom styles */
+.swiper-pagination-bullet {
+  width: 10px !important;
+  height: 10px !important;
+  background: rgba(255, 255, 255, 0.5) !important;
+  opacity: 1 !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: hsl(var(--primary)) !important;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  color: hsl(var(--primary)) !important;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Container utility classes */
+.container-sm {
+  @apply container max-w-screen-sm;
+}
+
+.container-md {
+  @apply container max-w-screen-md;
+}
+
+.container-lg {
+  @apply container max-w-screen-lg;
+}
+
+.container-xl {
+  @apply container max-w-screen-xl;
+}
+
+.container-2xl {
+  @apply container max-w-screen-2xl;
+}
+
+.container-full {
+  @apply container max-w-full;
+}
+
+.tb_sp_post_in img {
+  @apply filter grayscale
+}
+
+.tb_sp_post_in {
+  transition: transform 0.2s ease-in-out !important;
+  transform: scale(1) !important;
+  border: none!important;
+  overflow: hidden!important;
+  border-radius: 16px!important;
+}
+
+.tb_sp_post_in::after {
+  content: ""!important;
+  position: absolute!important;
+  top: 0!important;
+  right: 0!important;
+  bottom: 0!important;
+  left: 0!important;
+  background-image: linear-gradient(to top, #8b5cf6, #ec4899)!important; /* from-purple-500 to-pink-500 */
+  opacity: 0!important;
+  transition: opacity 0.3s ease!important;
+  pointer-events: none!important; /* içeriği tıklanamaz yap */
+  z-index: 1!important;
+}
+
+.tb_sp_post_in:hover::after {
+  opacity: 0.5!important;
+}
+
+.tb_sp_post_in:hover {
+  transform: scale(1.05) !important;
+}
+
+.tb_post_modal_details_left {
+  padding-right: 10px!important;
+}
+
+.tb_post_modal_details_right {
+  display: none!important;
+}
+
+.sectionTitle, .heroTitle {
+  -webkit-text-stroke: 1px hsl(var(--foreground))!important;
+  color: transparent!important;
+  background: transparent!important;
+}
+
+.sectionSubTitle {
+  font-size: 1.4rem;
+}
